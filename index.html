@@ -53,12 +53,14 @@
     .icon-pbi-b   { background: rgba(245,158,11,.15); }
     .icon-pbi-a   { background: rgba(239,68,68,.15); }
     .icon-sql     { background: rgba(168,85,247,.15); }
+    .icon-python  { background: rgba(6,182,212,.15); }
     .course-info { flex: 1; }
     .course-name { font-family: 'Syne', sans-serif; font-size: 15px; font-weight: 700; color: #fff; }
     .course-tag { font-size: 11px; font-weight: 500; padding: 2px 8px; border-radius: 100px; margin-top: 4px; display: inline-block; }
     .tag-excel { background: rgba(34,197,94,.15); color: var(--green); }
     .tag-pbi   { background: rgba(245,158,11,.15); color: var(--yellow); }
     .tag-sql   { background: rgba(168,85,247,.15); color: var(--purple); }
+    .tag-python { background: rgba(6,182,212,.15); color: var(--cyan); }
     .check-circle { width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--border); display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: all .2s; }
     .course-card.selected .check-circle { background: var(--accent); border-color: var(--accent); }
     .check-circle svg { display: none; }
@@ -102,19 +104,17 @@
 <div class="hero">
   <div class="hero-badge">🎓 Formación en Datos · 2026</div>
   <h1>Inscribite a tus<br><span>Cursos Data</span></h1>
-  <p>Elegí uno o varios cursos y aprovechá los precios promocionales por paquete.</p>
+  <p>Elegí uno o varios cursos y consultá las promociones disponibles por paquete.</p>
 </div>
 
 <div class="promo-strip">
   <div class="promo-pill p2" id="pill2">
     <div class="dot"></div>
-    <span>2 cursos →</span>
-    <span class="price">₲ 400.000</span>
+    <span>Promo 2 cursos</span>
   </div>
   <div class="promo-pill p3" id="pill3">
     <div class="dot"></div>
-    <span>3 cursos →</span>
-    <span class="price">₲ 500.000</span>
+    <span>Promo 3 cursos</span>
   </div>
 </div>
 
@@ -124,35 +124,11 @@
   <div class="courses-grid">
 
     <label class="course-card" onclick="toggleCourse(this)">
-      <input type="checkbox" value="Excel Básico"/>
-      <div class="course-icon icon-excel-b">📗</div>
-      <div class="course-info">
-        <div class="course-name">Excel Básico</div>
-        <span class="course-tag tag-excel">Excel</span>
-      </div>
-      <div class="check-circle">
-        <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </div>
-    </label>
-
-    <label class="course-card" onclick="toggleCourse(this)">
       <input type="checkbox" value="Excel Avanzado"/>
       <div class="course-icon icon-excel-a">📊</div>
       <div class="course-info">
         <div class="course-name">Excel Avanzado</div>
         <span class="course-tag tag-excel">Excel</span>
-      </div>
-      <div class="check-circle">
-        <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </div>
-    </label>
-
-    <label class="course-card" onclick="toggleCourse(this)">
-      <input type="checkbox" value="Power BI Básico"/>
-      <div class="course-icon icon-pbi-b">📈</div>
-      <div class="course-info">
-        <div class="course-name">Power BI Básico</div>
-        <span class="course-tag tag-pbi">Power BI</span>
       </div>
       <div class="check-circle">
         <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -171,12 +147,14 @@
       </div>
     </label>
 
+
+
     <label class="course-card" onclick="toggleCourse(this)">
-      <input type="checkbox" value="SQL"/>
-      <div class="course-icon icon-sql">🗄️</div>
+      <input type="checkbox" value="Python Data Science Pro"/>
+      <div class="course-icon icon-python">🐍</div>
       <div class="course-info">
-        <div class="course-name">SQL</div>
-        <span class="course-tag tag-sql">Base de Datos</span>
+        <div class="course-name">Python Data Science Pro</div>
+        <span class="course-tag tag-python">Python</span>
       </div>
       <div class="check-circle">
         <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -187,7 +165,7 @@
 
   <div class="price-box" id="priceBox">
     <div class="price-left">
-      <div class="price-label" id="priceLabel">Seleccioná al menos un curso para ver el precio</div>
+      <div class="price-label" id="priceLabel">Seleccioná al menos un curso</div>
       <div class="price-amount" id="priceAmount" style="display:none"></div>
     </div>
     <div class="price-right">
@@ -256,8 +234,7 @@
 
 <script>
   var APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwnsQgn8-nmwKQ4HueGZMRxotX1NldntvsyJc3MiGEhaXVqxRsmggCcv88cNPupglKS/exec';
-  // Promo: 2 cursos = 400.000 | 3 o más cursos = 500.000
-  var PRECIOS = { 2: 400000, 3: 500000 };
+  // Promociones por paquete: detalles a confirmar por WhatsApp.
 
   function toggleCourse(card) {
     var cb = card.querySelector('input[type="checkbox"]');
@@ -271,8 +248,6 @@
     return Array.from(document.querySelectorAll('.course-card.selected input')).map(function(cb){ return cb.value; });
   }
 
-  function formatGs(n) { return '₲ ' + n.toLocaleString('es-PY'); }
-
   function updatePriceBox() {
     var sel = getSelected(), n = sel.length;
     var box   = document.getElementById('priceBox');
@@ -283,7 +258,7 @@
     var save  = document.getElementById('priceSave');
 
     if (n === 0) {
-      lbl.textContent = 'Seleccioná al menos un curso para ver el precio';
+      lbl.textContent = 'Seleccioná al menos un curso';
       amt.style.display = 'none'; badge.style.display = 'none';
       hint.textContent = ''; save.textContent = '';
       box.classList.remove('promo-active'); return;
@@ -293,22 +268,20 @@
 
     if (n === 1) {
       lbl.textContent = '1 curso seleccionado';
-      amt.innerHTML = 'Consultar precio <span>/ curso</span>';
+      amt.innerHTML = 'Consulta individual';
       badge.style.display = 'none';
-      hint.textContent = 'Tomá 2 o más cursos para acceder a la promo 🔥';
+      hint.textContent = 'Te contactaremos para confirmar los detalles.';
       save.textContent = '';
       box.classList.remove('promo-active');
     } else {
-      // 2 cursos → 400.000 | 3 o más → 500.000
-      var precio = n >= 3 ? PRECIOS[3] : PRECIOS[2];
       lbl.textContent = n + ' cursos seleccionados';
-      amt.innerHTML = formatGs(precio) + ' <span>/ paquete</span>';
+      amt.innerHTML = 'Promo paquete';
       badge.style.display = 'inline-block';
-      hint.textContent = '≈ ' + formatGs(Math.round(precio / n)) + ' por curso';
+      hint.textContent = 'Detalles a confirmar por WhatsApp.';
       if (n === 2) {
-        save.textContent = '¡Agregá 1 curso más por solo ' + formatGs(PRECIOS[3]) + '! 🎓';
+        save.textContent = 'Podés agregar otro curso al paquete promocional 🎓';
       } else {
-        save.textContent = '¡Promo máxima aplicada! 🏆';
+        save.textContent = 'Promo paquete aplicada 🏆';
       }
       box.classList.add('promo-active');
     }
@@ -332,7 +305,7 @@
     }
 
     var n      = sel.length;
-    var precio = n >= 3 ? formatGs(PRECIOS[3]) : n === 2 ? formatGs(PRECIOS[2]) : 'Consultar';
+    var precio = 'Consultar';
     var promo  = n >= 2 ? 'Sí – ' + n + ' cursos' : 'No';
     var unique = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 
